@@ -2,7 +2,7 @@ Lab 2-1 Subnet Design
 
 Commands to navigate different modes on a Cisco Switch/Router (enable, config t...) and how you know what mode you are in
 * enable = enters enable mode 
-* configure terminal = enters configure mode (config)
+* config t or configure terminal = enters configure mode (config)
 * exit = exits current mode
 * show run = shows running configuration
 * write = saves changes to startup configuration

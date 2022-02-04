@@ -22,3 +22,17 @@ Configure interfaces in "ranges"
 * On the east core and west core switch, and east edge 01 and east edge 02, on fast ethernet01 and fast ethernet 02 click the drop-down menu that currently says "access" and switch that to "trunk"
 Assign the appropriate VLANs
 
+
+Enable Routing
+The Core Switches are multi-layer and can route
+We will use the EAST-Core Switch as the Router
+Enable routing on the the East-Core Switch
+Assign the router addresses from the table in step 1 to:
+VLANs 100,110,130, 140 to East-Core
+Useful Commands:
+
+#config t
+(config)#ip routing (turns on routing on multilayer switches)
+(config)#interface vlan 100 (brings you into vlan interface config mode)
+(config-if)#ip address 10.x.y.1 255.255.255.0 (set the ip address of 10.25.100.1 for vlan 100 on a routing switch)
+(config-if)#no shutdown

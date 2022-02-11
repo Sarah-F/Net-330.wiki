@@ -31,8 +31,10 @@ Assign the router addresses from the table in step 1 to:
 VLANs 100,110,130, 140 to East-Core
 Useful Commands:
 
+```
 #config t
 (config)#ip routing (turns on routing on multilayer switches)
 (config)#interface vlan 100 (brings you into vlan interface config mode)
-(config-if)#ip address 10.x.y.1 255.255.255.0 (set the ip address of 10.25.100.1 for vlan 100 on a routing switch)
+(config-if)#ip address 10.x.y.1 255.255.255.0 (set the ip address as the gateway 10.x.y.1 for vlan 100 on a routing switch)
 (config-if)#no shutdown
+```

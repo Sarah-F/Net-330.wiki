@@ -1,4 +1,5 @@
 #show configuration commands | grep -v "syslog\|ntp\|login\|consolw\|config\|hw-id\|loopback\|conntrack"
+```
 set firewall name LAN-to-MGMT default-action 'drop'
 set firewall name LAN-to-MGMT enable-default-log
 set firewall name LAN-to-MGMT rule 1 action 'accept'
@@ -37,3 +38,4 @@ set zone-policy zone LAN from MGMT firewall name 'MGMT-to-LAN'
 set zone-policy zone LAN interface 'eth0'
 set zone-policy zone MGMT from LAN firewall name 'LAN-to-MGMT'
 set zone-policy zone MGMT interface 'eth1'
+```

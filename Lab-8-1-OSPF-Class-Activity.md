@@ -18,7 +18,7 @@ Click cli
 #enable
 #configure terminal
 #(config)router ospf 1
-#(config-router) network 10.11.1.32 0.0.0.3 area 0
+#(config-router) network 10.11.1.20 0.0.0.3 area 0
 #(config-router) network 10.11.20.0 0.0.0.255 area 0
 ```
 

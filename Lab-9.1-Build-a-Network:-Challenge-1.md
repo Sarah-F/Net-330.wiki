@@ -55,3 +55,12 @@ Go to BTV-Dist-Multi-LayerSwitch, Click cli
 #(config-router) network 172.16.6.1 0.0.0.255 area 0
 #(config-router) network 172.16.10.1 0.0.0.255 area 0
 ```
+
+On BTV-Router, on cli
+```show ip route```
+
+On MTL-Router, on cli
+```show ip route```
+
+On User-Laptop, ping Montreal Laptop
+```ping 172.16.20.2```

@@ -14,7 +14,7 @@ configure terminal
 (config-if)#ip address 172.16.6.1 255.255.255.0
 (config-if)#no shutdown
 (config)#interface vlan 10
-(config-if)#ip address 172.16.10.1 255.255.255.0
+(config-if)#ip address 172.16.10.2 255.255.255.0
 (config-if)#no shutdown
 ```
 * ON BTV-Dist Multi-LayerSwitch, assign ports to correct vlans, go to Config, Interfaces
@@ -46,3 +46,12 @@ Go to MTL-Router Click cli
 #(config-router) network 172.16.20.1 0.0.0.255 area 0
 ```
 
+Go to BTV-Dist-Multi-LayerSwitch, Click cli
+```
+#enable
+#configure terminal
+#(config)router ospf 1
+#(config-router) network 172.16.5.1 0.0.0.255 area 0
+#(config-router) network 172.16.6.1 0.0.0.255 area 0
+#(config-router) network 172.16.10.1 0.0.0.255 area 0
+```

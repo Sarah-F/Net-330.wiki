@@ -25,7 +25,16 @@ configure terminal
 * This was done in lab 9-1
 
 # BGP routing for ISPs, Partner, Customer and external Foster 202
-* * Define router instance, Identify peers, Advertise Networks within that AS
+* * Define router instance: ```router bgp AS_Number_for_Router```
+* * Identify peers: ```(config-router) neighbor ip_of_peer remote-as as-number_of_peer```
+Advertise Networks within that AS 
+* 
+```
+Example: (config-router) network 10.10.52.0 mask 255.255.255.0
+--192.168.1.0/30 is in AS 1010
+--192.168.3.0/30 and 192.168.4.0/30 are in AS 2054
+```
+
 ```
 #Foster 202: on BTV Router, go to cli
 enable
@@ -51,8 +60,6 @@ configure terminal
 (config-router) network 192.168.1.0 mask 255.255.255.252
 (config-router) network 192.168.3.0 mask 255.255.255.252
 (config-router) network 192.168.4.0 mask 255.255.255.252
-
-
 
 #Partner Company: on Partner ISP Router, go to cli
 enable

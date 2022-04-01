@@ -77,3 +77,13 @@ configure terminal
 (config-router) network 10.200.24.0 mask 255.255.255.0
 (config-router) network 192.168.4.0 mask 255.255.255.252
 ```
+
+
+Submit: 
+
+Screenshot of "sh ip route" on Pacific ISP
+Screenshot of "sh ip route" on Vermont ISP
+Screenshot of "sh ip route" on BTV-Router
+Screenshot of Customer PC pinging Data-Center Station
+ 
+

@@ -50,8 +50,6 @@ configure terminal
 (config-router) neighbor 192.168.1.2 remote-as 2054
 (config-router) network 192.168.1.0 mask 255.255.255.252
 (config-router) network 192.168.2.0 mask 255.255.255.252
-(config-router) network 192.168.3.0 mask 255.255.255.252
-
 
 #Pacific ISP: on Pacific ISP Router, go to cli
 enable

@@ -27,8 +27,7 @@ configure terminal
 # BGP routing for ISPs, Partner, Customer and external Foster 202
 * * Define router instance: ```router bgp AS_Number_for_Router```
 * * Identify peers: ```(config-router) neighbor ip_of_peer remote-as as-number_of_peer```
-Advertise Networks within that AS 
-* 
+* Advertise Networks within that AS 
 ```
 Example: (config-router) network 10.10.52.0 mask 255.255.255.0
 --192.168.1.0/30 is in AS 1010
@@ -46,7 +45,7 @@ configure terminal
 enable
 configure terminal
 (config)# router bgp 1010
-(config-router) neighbor 192.168.2.2 remote-as 3030
+(config-router) neighbor 192.168.2.2 remote-as 3033
 (config-router) neighbor 192.168.1.2 remote-as 2054
 (config-router) network 192.168.1.0 mask 255.255.255.252
 (config-router) network 192.168.2.0 mask 255.255.255.252

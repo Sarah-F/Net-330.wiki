@@ -20,3 +20,112 @@ configure terminal
 ```
 ping 140.230.18.1
 ```
+
+# Configure Champlain and Middlebury Router
+
+## 1. Identify traffic to send through tunnel with access-list
+* From config mode, an access-list is needed to identify traffic that needs to be sent through the tunnel
+* On Champlain Router, in cli
+```
+enable
+configure terminal
+champ-router(config)# access-list 101 permit ip 172.16.84.0 0.0.0.255 192.168.25.0 0.0.0.255
+```
+* On Middlebury Router, in cli
+```
+enable
+configure terminal
+mid-router(config)# access-list 102 permit ip 192.168.25.0 0.0.0.255 172.16.84.0 0.0.0.255 
+```
+## 2. Configure IKE Phase 1 ISAKMP Policy on Champlain Router
+
+* Remember - ipsec site-to-site VPN's require parameters for 2 tunnels.  This first one is to set up for a secure key exchange - so that session keys can be securely set-up for the bulk data transfer in the second tunnel.
+* You will configure the crypto ISAKMP policy idenitified with the number "10" and the shared authentication key "NET330" . You will configure the encryption method, key exchange method, and DH method. Note: The highest DH group currently supported by Packet Tracer is group 5. In a production network, you would configure at least DH 14.
+* on Champlain Router
+```
+enable
+configure terminal
+R1(config)# crypto isakmp policy 10
+R1(config-isakmp)# encryption aes 256
+R1(config-isakmp)# authentication pre-share
+R1(config-isakmp)# group 5
+R1(config-isakmp)# exit
+R1(config)# crypto isakmp key NET330 address 140.230.18.2
+```
+* on Middlebury Router
+```
+enable
+configure terminal
+R2(config)# crypto isakmp policy 10
+R2(config-isakmp)# encryption aes 256
+R2(config-isakmp)# authentication pre-share
+R2(config-isakmp)# group 5
+R2(config-isakmp)# exit
+R2(config)# crypto isakmp key NET330 address 216.93.144.2
+```
+
+## 3. Configure the IKE Phase 2 IPsec policy
+* This sets the parameters for the internal tunnel - the one that will transfer data between the two sites
+* * Create the transform-set "VPN-SET" to use esp-aes and esp-sha-hmac as your cryptographic settings:
+* on Champlain Router
+```
+enable
+configure terminal
+R1(config)# crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+```
+* on Middlebury Router
+```
+enable
+configure terminal
+R2(config)# crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+```
+* * Create the crypto map "VPN-MAP" that binds all of the Phase 2 parameters together. We will use sequence number 10 and identify it as an ipsec-isakmp map.
+* on Champlain Router
+```
+enable
+configure terminal
+R1(config)# crypto map VPN-MAP 10 ipsec-isakmp
+R1(config-crypto-map)# description VPN connection to Middlebury
+R1(config-crypto-map)# set peer 140.230.18.2
+R1(config-crypto-map)# set transform-set VPN-SET
+R1(config-crypto-map)# match address 101
+R1(config-crypto-map)# exit
+```
+* on Middlebury Router
+```
+enable
+configure terminal
+R2(config)# crypto map VPN-MAP 10 ipsec-isakmp
+R2(config-crypto-map)# description VPN connection to Champlain
+R2(config-crypto-map)# set peer 216.93.144.2
+R2(config-crypto-map)# set transform-set VPN-SET
+R2(config-crypto-map)# match address 102
+R2(config-crypto-map)# exit
+```
+
+## 4. Configure the "crypto map" on the outgoing interface.
+* You can bind the "VPN-MAP" crypto map you created  to the outgoing  interface (likely FastEthernet 0/0 in our lab)
+* on Champlain Router
+```
+enable
+configure terminal
+R1(config)# interface FastEthernet 0/0
+R1(config-if)# crypto map VPN-MAP
+```
+* on Middlebury Router
+```
+enable
+configure terminal
+R2(config)# interface FastEthernet 0/0
+R2(config-if)# crypto map VPN-MAP
+```
+* The Champlain side of the site-to-site VPN should be done now.
+## Verification
+Exit config mode and use the command ```show crypto ipsec sa``` to view whether the SA (security associations) are set up correctly in both directions.
+* Ping between the Champlain Server and Middlebury Server in both directions to generate some traffic. If VPN is set up correctly, it will work!
+* "show crypto ipsec sa" should now show some encrypted packets in the stats.
+* SUBMIT: Screenshots showing the full output of "show crypto ipsec sa" from both the Champlain and Middlebury Router showing that packets were encrypted/decrypted
+
+
+
+

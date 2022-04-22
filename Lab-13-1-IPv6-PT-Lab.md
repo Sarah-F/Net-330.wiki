@@ -138,8 +138,8 @@ MC-R# show ipv6 interface brief
 # Step VI: Configure IPv6 RIP so that the Routes are Broadcast
 * On all 3 routers - and each interface using IPv6 - enable RIP with a process number.
 * *  From interface config mode "ipv6 rip processx enable" in which x can be any number but "1" is common.
-* Exit config mode: run the show ipv6 route command and you should see all of the networks on each of the routers
-* You should now be able to ping Champlain Host to Middlebury Host!
+* Exit config mode: run the show ipv6 route command and you should see all of the networks on each of the routers (Deliverable 1)
+* You should now be able to ping Champlain Host to Middlebury Host! (Deliverable 2)
 ```
 * click on Champlain Router
 * go to cli, 
@@ -188,3 +188,12 @@ CC-R# show ipv6 route
 CC-R# show ipv6 route
 ```
 Screenshot of successful ping using ipv6 address between Champlain and Middlebury hosts
+```
+* click on Champlain host pc
+* click command prompt
+* ping 2001:1890:139D::1
+*****
+* click on middlebury host pc
+* click command prompt
+* ping 2620:e4:c000::1
+```
